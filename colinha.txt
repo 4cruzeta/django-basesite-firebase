@@ -1,0 +1,27 @@
+python -m venv .venv
+source .venv/bin/activate
+uv pip install pip --upgrade
+uv pip install django (django==5.2.7)
+mkdir basesite
+django-admin startproject config basesite
+python basesite/manage.py runserver
+uv pip install django-tailwind
+cd basesite
+python basesite/manage.py tailwind init
+python basesite/manage.py tailwind install
+
+python basesite/manage.py collectstatic
+
+*************
+**** git ****
+*************
+
+git init
+git add README.md
+git commit -m "First Commit"
+git branch -M main
+git remote add origin https://github.com/4cruzeta/basesite-django-firebase.git
+git push -u origin main
+git add .
+git commit -m "Django 5.2.7 With Firebase Configuration"
+git push
