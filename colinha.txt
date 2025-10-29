@@ -25,3 +25,6 @@ git push -u origin main
 git add .
 git commit -m "Django 5.2.7 With Firebase Configuration"
 git push
+
+
+tar -czf basesite_1.tar.gz --exclude=.git --exclude=.venv/ .
